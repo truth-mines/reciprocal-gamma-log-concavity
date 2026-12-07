@@ -1,0 +1,45 @@
+{
+  "title": "Sharp Positive-Parameter Classification for Reciprocal Gamma Turánians and Log-Concavity Half-Line (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization settling the sharp positive-parameter (a > 0) classification for reciprocal-gamma Turánians and the sharp parameter log-concavity half-line for reciprocal-gamma power series F_u(x) = sum_{k>=0} h_k x^k / Gamma(k + u), addressing Kalmykov and Karp (Integral Transforms and Special Functions 24(11) (2013), 859-872; arXiv:1206.4814, Conjecture 1) together with Zongmin Liu's d < 1 refutation (doi:10.5281/zenodo.22729164). Over all admissible weight sequences h (nonzero, nonnegative, log-concave, interval positive support), we prove absolute convergence and exact Cauchy-product expansion, the three-way equivalence at d = a + alpha + beta >= 1, the exact strict-positivity support criterion and strict function positivity on x > 0 for d >= 1 (including 0 < a < 1 <= d), the single positive-to-negative coefficient sign change and unique simple positive real zero for unit weights when d < 1, and the sharp u_0 >= 1 log-concavity half-line (strict on x > 0, multiplicative on all x >= 0). All proofs are verified by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "gamma function",
+    "reciprocal gamma series",
+    "Turánian",
+    "log-concavity",
+    "Mittag-Leffler function",
+    "special functions",
+    "sign changes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1080/10652469.2013.764874",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1206.4814",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22729164",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2607.02511",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

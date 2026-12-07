@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReciprocalGammaLogConcavity.summable_norm_reciprocalGammaTerm",
+    "ReciprocalGammaLogConcavity.hasSum_turanCoeff",
+    "ReciprocalGammaLogConcavity.turanian_three_way_equiv",
+    "ReciprocalGammaLogConcavity.turanCoeff_pos_iff_of_one_le_d",
+    "ReciprocalGammaLogConcavity.turanian_pos_of_one_le_d",
+    "ReciprocalGammaLogConcavity.turanCoeff_unit_singleSignChange_of_d_lt_one",
+    "ReciprocalGammaLogConcavity.turanian_unit_unique_simple_pos_zero",
+    "ReciprocalGammaLogConcavity.logConcavity_halfline_iff",
+    "ReciprocalGammaLogConcavity.reciprocalGammaSeries_mulLogConcave_of_one_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

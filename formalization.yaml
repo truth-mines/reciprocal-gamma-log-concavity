@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Sharp Positive-Parameter Classification for Reciprocal Gamma Turánians and Log-Concavity Half-Line
+  description: >-
+    Standalone Lean 4.35.0 formalization establishing the sharp positive-parameter (a > 0)
+    classification of reciprocal-gamma Turánians and the sharp parameter log-concavity half-line
+    for reciprocal-gamma power series F_u(x) = sum_{k >= 0} h_k x^k / Gamma(k + u), directly over
+    Mathlib's Real.Gamma, tsum, ConcaveOn, StrictConcaveOn, and deriv. Kalmykov and Karp (Integral
+    Transforms and Special Functions 24(11) (2013), 859-872; arXiv:1206.4814) proved the
+    integer-shift inequality (Theorem 2) and conjectured arbitrary positive shifts and parameter
+    log-concavity on (0, infinity) in Conjecture 1; Zongmin Liu (2025, doi:10.5281/zenodo.22729164)
+    refuted the unrestricted conjecture in the positive-parameter regime, proving eventual
+    negativity for unit weights throughout d = a + alpha + beta < 1 via explicit asymptotics (and
+    giving a nine-term counterexample at u = 1/10). Working over all admissible weight sequences h
+    (nonzero, nonnegative, log-concave, interval positive support), we prove: (1) absolute
+    convergence of F_u(x) for all u > 0 and x in R and the exact Cauchy-product Taylor expansion
+    of the Turánian D_h(x) = F_{a+alpha}(x) F_{a+beta}(x) - F_a(x) F_{a+alpha+beta}(x)
+    (summable_norm_reciprocalGammaTerm, hasSum_turanCoeff); (2) the three-way classification
+    equivalence at the sharp boundary d >= 1 (turanian_three_way_equiv): d >= 1 iff every
+    admissible h has [x^m] D_h >= 0 for all m iff every admissible h has D_h(x) >= 0 for all
+    x >= 0; (3) for d >= 1 (including the mixed sign-changing regime 0 < a < 1 <= d), the exact
+    strict-positivity support criterion [x^m] D_h > 0 iff h_k h_{m-k} > 0 for some k <= m
+    (turanCoeff_pos_iff_of_one_le_d) and strict function positivity D_h(x) > 0 for all x > 0
+    (turanian_pos_of_one_le_d); (4) for d < 1 and unit weights h_k = 1, a single
+    positive-to-negative coefficient sign change (at most one zero, at the pivot m_0 > 0) and a
+    unique simple positive real zero x_0 > 0 with D'(x_0) < 0
+    (turanCoeff_unit_singleSignChange_of_d_lt_one, turanian_unit_unique_simple_pos_zero); and
+    (5) the sharp log-concavity half-line u_0 >= 1 for u |-> log F_u(x) on [u_0, infinity)
+    (logConcavity_halfline_iff), together with multiplicative log-concavity on all x >= 0
+    (reciprocalGammaSeries_mulLogConcave_of_one_le). Scope boundaries: this formalization treats
+    strictly positive base parameters a > 0 (not the negative-base range mu in [-1, 0] of
+    Kalmykov-Karp's printed coefficient clause) and proves the d < 1 sign consequences directly
+    from a purely real triangle-integral representation without separately formalizing Liu's exact
+    leading-constant asymptotics or nine-term u = 1/10 example. All proofs in Solution.lean and
+    ReciprocalGammaLogConcavity/ are checked by the Lean 4.35.0 kernel with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CA
+  msc2020:
+    - 33B15
+    - 26A51
+    - 26D07
+    - 33E12
+    - 30D15
+sources:
+  - title: "Log-concavity for series in reciprocal gamma functions and applications"
+    type: paper
+    id: "doi:10.1080/10652469.2013.764874"
+    location: >-
+      Integral Transforms and Special Functions 24(11) (2013), 859-872; Theorem 2 and Conjecture 1
+      (also arXiv:1206.4814)
+    authors:
+      - S. I. Kalmykov
+      - D. B. Karp
+    relationship: adapts
+    note: >-
+      Also available as arXiv:1206.4814 (2012). Proves the discrete-shift inequality (Theorem 2)
+      and poses arbitrary positive shifts and parameter log-concavity on (0, infinity) in
+      Conjecture 1. Because Conjecture 1 fails below d = a + alpha + beta = 1 (and at negative
+      base parameters in the printed coefficient clause), this formalization adapts Conjecture 1
+      to the sharp positive-parameter (a > 0) classification at the boundary d = 1, proving the
+      matching d >= 1 sufficiency theorem across all regimes (including 0 < a < 1 <= d), the exact
+      coefficient-positivity support criterion, the d < 1 unit-weight single sign-change and unique
+      simple positive zero theorem, and the sharp u_0 >= 1 log-concavity half-line.
+  - title: "FAILURE OF PARAMETER LOG-CONCAVITY FOR RECIPROCAL GAMMA SERIES"
+    type: other
+    id: "doi:10.5281/zenodo.22729164"
+    location: >-
+      Zenodo (2025-03-23); refutation of Kalmykov-Karp Conjecture 1 for unit weights throughout
+      d < 1 and nine-term counterexample at u = 1/10
+    authors:
+      - Zongmin Liu
+    relationship: independently-proves
+    note: >-
+      Zenodo preprint disproving Kalmykov-Karp Conjecture 1 in the positive-parameter regime:
+      gives a nine-term counterexample at u = 1/10 and proves that for unit weights h_k = 1
+      throughout d = a + alpha + beta < 1, both [x^m] D and D(x) are eventually negative via
+      explicit leading-constant asymptotics. This formalization independently proves the eventual
+      negativity of [x^m] D and D(x) throughout d < 1 and the failure of log-concavity on
+      [u_0, infinity) for 0 < u_0 < 1 directly from the purely real triangle-integral
+      representation (without separately formalizing the exact leading-constant asymptotics or the
+      nine-term u = 1/10 counterexample), and pairs it with the matching d >= 1 sufficiency
+      theorem, support criterion, d < 1 single sign-change and unique simple positive zero
+      theorems, and sharp u_0 >= 1 log-concavity half-line.
+  - title: "A Probabilistic Sign Rule for Quotients of Positive Series and Integral Transforms"
+    type: other
+    id: "doi:10.48550/arXiv.2607.02511"
+    location: "arXiv:2607.02511 (2026), Section 3.5, Proposition 3.7"
+    authors:
+      - Zakaria Derbazi
+    relationship: background
+    note: >-
+      Related preprint studying shifted ratios of gamma products under positive Laplace
+      representations.
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing"
+    relationship: independent
+    note: >-
+      Independent Lean 4 development (Problems/kalmykov-karp-2013-reciprocal-gamma-turanian-coefficients.md;
+      D5/S3/Analytic/ReciprocalGammaTuran/) refuting the printed "Moreover" coefficient clause of
+      Kalmykov-Karp Conjecture 1 via a negative-base counterexample (mu < 0 in the printed range
+      mu >= -1); does not address the positive-parameter (a > 0) sharp classification or the
+      u_0 >= 1 log-concavity half-line.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all nine headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) and zero
+    native_decide. Explicit scope boundaries: (1) covers strictly positive base parameters a > 0
+    (not negative base parameters mu in [-1, 0] from Kalmykov-Karp's printed coefficient clause);
+    (2) for d < 1, Liu's exact leading-constant asymptotics [x^m] D ~ 1 / (Gamma(d - 1) Gamma(m + a + 1))
+    and D(x) ~ e^x x^{-a} / Gamma(d - 1) and nine-term u = 1/10 example are not separately
+    formalized, while their sign consequences (eventual negativity of [x^m] D and D(x) and
+    failure of log-concavity below u_0 = 1) are proved directly from the triangle-integral
+    representation; (3) the d < 1 single sign-change and unique simple positive zero theorems are
+    for unitSeq (h_k = 1), since finite truncations of unit weights can produce two coefficient
+    sign changes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical proof discovery (purely real triangle-integral representation via
+        2D Fubini and real IBP induction, algebraic folded Beta ratio monotonicity, Abel layer-cake
+        reduction, and subcritical crossing arguments), Lean 4.35.0 formalization over Mathlib,
+        and standalone Palomar packaging under human supervision by Toru Tanaka. Separate
+        automated scripts performed prior-art checks, citation resolution, and repository audits.
+  notes: >-
+    Agentic LLM workflows assisted with designing the purely real proof architecture, writing the
+    self-contained Lean 4.35.0 formalization over Mathlib, and packaging this standalone Palomar
+    Comparator repository under supervision by Toru Tanaka. Lean's kernel (Lean 4.35.0) and
+    Palomar Comparator mechanically verify only the formal Lean proofs, checking that the nine
+    theorem declarations in Solution.lean match the types in Challenge.lean using only the three
+    permitted standard axioms (propext, Classical.choice, Quot.sound) with zero sorry and zero
+    native_decide. Prior-art searches, citation resolution, and statement-fidelity checks are
+    separate external checks that are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's Real.Gamma, tsum,
+    HasSum, Summable, Finset.range, ConcaveOn, StrictConcaveOn, Real.log, Real.rpow, and deriv.
+    Six formalization details and scope boundaries deserve explicit disclosure:
+    (1) Convergence and Mathlib's tsum default: reciprocalGammaSeries uses tsum, which returns 0
+    on non-summable series; summable_norm_reciprocalGammaTerm and hasSum_turanCoeff are included
+    among the compared theorems in Challenge.lean to verify mechanically that F_u(x) converges
+    absolutely for every admissible h, u > 0, and x in R, and that turanian is the exact
+    Cauchy-product sum of turanCoeff.
+    (2) Positive-parameter scope (a > 0): Kalmykov and Karp's originally printed coefficient
+    clause also permitted mu in [-1, 0]; our classification covers strictly positive parameters
+    a, alpha, beta > 0.
+    (3) Subcritical asymptotics vs sign consequences: for d < 1, Liu's exact leading-constant
+    asymptotics are not separately stated; instead, diffKernel_neg_near_one proves the explicit
+    domination L(1 + s) <= -c_0 s^{a-1} near 0+, which directly yields eventual negativity of
+    [x^m] D and D(x) and failure of log-concavity for 0 < u_0 < 1.
+    (4) Sign-change predicate: HasSinglePosToNegSignChange c asserts a pivot m_0 > 0 with c m > 0
+    for m < m_0, c m_0 <= 0, and c m < 0 for m > m_0. This is strictly stronger than "one sign
+    change (zeros omitted) from positive to negative" because it permits at most one zero (only
+    at m_0). It is stated for unitSeq (h_k = 1) because truncating unit weights after a negative
+    coefficient can create a second sign change.
+    (5) Simplicity via deriv: in Mathlib, deriv f x_0 defaults to 0 when f is not differentiable
+    at x_0. The strict inequality deriv (turanian a alpha beta unitSeq) x_0 < 0 therefore rules
+    out the non-differentiable default and mechanically witnesses differentiability and simplicity
+    of the unique positive zero x_0.
+    (6) Multiplicative log-concavity at x = 0: reciprocalGammaSeries_mulLogConcave_of_one_le uses
+    Mathlib's Real.rpow (where 0 ^ 0 = 1), so at x = 0 with h 0 = 0 the inequality evaluates to
+    0 <= 0 for every t in [0, 1], matching the standard multiplicative convention.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Separate automated prior-art search, citation checks, and repository hygiene audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification applies only to the
+    formal Lean proofs: Lean 4.35.0 checks all modules in ReciprocalGammaLogConcavity/ and
+    Solution.lean, and Palomar Comparator checks the nine theorem declarations listed in
+    comparator.json against Challenge.lean under the permitted standard axioms. Separately,
+    automated prior-art checks on 2026-12-04 (across 10 public venues: upstream PRs/issues, GitHub
+    issues, GitHub repositories, GitHub code, Palomar Registry, lefttosolve, arXiv, OpenAlex,
+    Hexagon Math, and Zenodo, with targeted queries on Kalmykov-Karp, arXiv:1206.4814, reciprocal
+    gamma Turánians, log-concavity, sign changes, and Zenodo 22729164) and a live Palomar
+    Registry search on 2026-12-07 identified Kalmykov and Karp (2013; arXiv:1206.4814), Zongmin
+    Liu (2025; doi:10.5281/zenodo.22729164), Zakaria Derbazi (2026; arXiv:2607.02511), and the
+    independent negative-base counterexample formalization in the-omega-institute/trureturing,
+    with no prior proof or formalization found of the sharp d >= 1 sufficiency theorem (including
+    0 < a < 1 <= d), exact support criterion, d < 1 single sign-change and unique simple positive
+    zero theorem, or sharp u_0 >= 1 log-concavity half-line. Coverage limits apply: MathSciNet,
+    zbMATH, Google Scholar, paywalled/unindexed journals, and manuscripts not matched by those
+    queries were not exhaustively searched, so mathematical priority outside the searched venues
+    is unknown.
+alignment:
+  namespace: ReciprocalGammaLogConcavity
+  statements:
+    - source: "Absolute convergence of the reciprocal-gamma series F_u(x) for admissible h, u > 0, and x in R"
+      lean: "ReciprocalGammaLogConcavity.summable_norm_reciprocalGammaTerm"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes absolute summability of every defining series F_u(x) via an exponential growth
+        bound for admissible sequences and a factorial lower bound on Real.Gamma.
+    - source: "Exact Cauchy-product Taylor expansion of the Turánian D_h(x)"
+      lean: "ReciprocalGammaLogConcavity.hasSum_turanCoeff"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves HasSum (fun m => turanCoeff a alpha beta h m * x^m) (turanian a alpha beta h x) for
+        all a, alpha, beta > 0, admissible h, and real x.
+    - source: "Three-way classification equivalence at the sharp boundary d = a + alpha + beta >= 1"
+      lean: "ReciprocalGammaLogConcavity.turanian_three_way_equiv"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves d >= 1 <-> (forall admissible h, forall m, [x^m] D_h >= 0) <-> (forall admissible
+        h, forall x >= 0, D_h(x) >= 0).
+    - source: "Exact strict-positivity support criterion for Taylor coefficients [x^m] D_h when d >= 1"
+      lean: "ReciprocalGammaLogConcavity.turanCoeff_pos_iff_of_one_le_d"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves [x^m] D_h > 0 <-> exists k <= m, h_k * h_{m-k} > 0 for d >= 1 (combined with
+        nonnegativity from turanian_three_way_equiv, off-support coefficients vanish identically).
+    - source: "Strict function positivity D_h(x) > 0 on x > 0 when d >= 1"
+      lean: "ReciprocalGammaLogConcavity.turanian_pos_of_one_le_d"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves D_h(x) > 0 for every admissible h and every x > 0 whenever 1 <= a + alpha + beta.
+    - source: "Subcritical (d < 1) single positive-to-negative coefficient sign change for unit weights"
+      lean: "ReciprocalGammaLogConcavity.turanCoeff_unit_singleSignChange_of_d_lt_one"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves HasSinglePosToNegSignChange (turanCoeff a alpha beta unitSeq) whenever
+        a + alpha + beta < 1.
+    - source: "Subcritical (d < 1) unique simple positive real zero of D(x) for unit weights"
+      lean: "ReciprocalGammaLogConcavity.turanian_unit_unique_simple_pos_zero"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves existence and uniqueness of x_0 > 0 with D(x_0) = 0 and deriv D x_0 < 0 for unit
+        weights whenever a + alpha + beta < 1.
+    - source: "Sharp parameter log-concavity half-line u_0 >= 1 on x > 0"
+      lean: "ReciprocalGammaLogConcavity.logConcavity_halfline_iff"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves for u_0 > 0 that 1 <= u_0 iff u |-> log F_u(x) is concave (equivalently, strictly
+        concave) on [u_0, infinity) for every admissible h and every x > 0.
+    - source: "Multiplicative log-concavity on [u_0, infinity) for u_0 >= 1 and all x >= 0"
+      lean: "ReciprocalGammaLogConcavity.reciprocalGammaSeries_mulLogConcave_of_one_le"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves F_{u_1}(x)^(1 - t) * F_{u_2}(x)^t <= F_{(1 - t) u_1 + t u_2}(x) for u_0 >= 1,
+        all admissible h, and all x >= 0 (including x = 0 even when h 0 = 0).
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
